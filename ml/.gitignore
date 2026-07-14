@@ -1,0 +1,7 @@
+# Python virtual environment (1.4 GB - regenerate with requirements.txt)
+.venv/
+__pycache__/
+*.pyc
+# Large / redundant dataset files (keep the CSV only)
+data/*.zip
+data/*.xlsx
