@@ -32,10 +32,28 @@ According to the United States EPA, Indoor Air Quality (IAQ) refers to the air q
 - **Real-time Database**: Firebase Realtime Database enables seamless synchronization of air quality data between devices in real-time.
 - **User Authentication**: Firebase Authentication provides secure user authentication and management, ensuring only authorized users can access the app and its features.
 
+## Predictive Air Quality (ML)
+AirSense now forecasts air quality **~1 hour ahead** rather than only reporting the current reading, so the app can warn *before* conditions degrade. A small 1D convolutional neural network learns from a window of recent sensor history and predicts the next gas reading.
+
+- **Accuracy**: reduces test error **~24–26% below a persistence baseline** (MAE 2.19 → 1.63) on a held-out chronological split — verified, not estimated.
+- **Runs on the edge**: int8-quantized to **~35 KB** (≈0% accuracy loss), small enough for the ESP32 via TensorFlow Lite Micro.
+- **Served in the cloud**: a Firebase Cloud Function ([`functions/`](functions)) runs the model and writes a forecast the app surfaces on the dashboard.
+- **Reproducible**: the full pipeline (cleaning → leakage-free prep → training → quantization → evaluation) lives in [`ml/`](ml); run `python ml/eval.py` to regenerate the results from the saved models.
+
+See **[`ml/README.md`](ml/README.md)** for the model design, the reasoning behind each decision, and the full results table.
+
 ## Future Work
-- **Integration of Machine Learning**: Explore reinforcement learning algorithms to optimize air quality control strategies.
+- **Predictive ML — _done (v1)_**: a 1D-CNN now forecasts air quality ~1 hour ahead (see [Predictive Air Quality](#predictive-air-quality-ml)). Next: collect real on-device history to retrain, reconcile the ~2 s firmware sampling with the hourly model cadence, and deploy to the ESP32 via TFLite Micro.
 - **Integration with Other Sub-systems**: Integrate with purifiers or health monitoring applications for enhanced efficiency and operation.
 - **Data Analysis and Insights**: Utilize machine learning techniques for analyzing historical data and providing insights for long-term improvements in indoor air quality.
+
+## Repository Structure
+| Path | Contents |
+|---|---|
+| [`lib/`](lib) | Flutter app — dashboard, real-time charts, alerts, and the forecast banner |
+| [`Arduino/`](Arduino) | ESP32 / ESP8266 firmware (sensors → Firebase) |
+| [`functions/`](functions) | Firebase Cloud Function serving the ML forecast |
+| [`ml/`](ml) | Predictive ML pipeline — training, int8 quantization, and evaluation |
 
 ## Installation
 1. Clone the repository: `git clone https://github.com/Vignesvern/AirSense.git`
