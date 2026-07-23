@@ -1,5 +1,7 @@
 # AirSense ML - Predictive Air Quality
 
+![test MAE](https://img.shields.io/badge/test%20MAE-1.63-2ea44f) ![vs baseline](https://img.shields.io/badge/vs%20persistence%20baseline-%2B25.7%25-2ea44f) ![edge size](https://img.shields.io/badge/int8%20model-~35%20KB-blue)
+
 The machine-learning pipeline that makes AirSense predictive: it forecasts the
 air-quality (gas) reading ~1 hour ahead from a window of recent sensor history,
 so the app can warn *before* air quality degrades.
